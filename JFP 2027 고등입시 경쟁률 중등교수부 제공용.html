@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 자사특목고 경쟁률 카드뉴스</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16213E;--bg:#E8ECF4;--mut:#6B7488;--old:#C5CCDB;--new:#2F5BEA;--up:#E5484D;--dn:#2F5BEA;--hi:#FFD84D;--line:#E3E7F0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);min-height:100vh;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;line-height:1.55;word-break:keep-all}
+.card{width:100%;max-width:540px;min-height:640px;background:#fff;border-radius:22px;padding:34px 30px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 2px 14px rgba(22,33,62,.08)}
+.card{display:none}.card.on{display:flex;animation:in .28s ease-out}.card.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}@keyframes inb{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.nav{width:100%;max-width:540px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav button{width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:22px;cursor:pointer;flex:none}
+.nav button:disabled{background:var(--old);cursor:default}
+.nav button:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--old);cursor:pointer}.dots i.a{background:var(--new);width:22px;border-radius:4px}
+.cnt{font-size:13px;font-weight:700;color:var(--mut);min-width:48px;text-align:center}
+@media(prefers-reduced-motion:reduce){.card.on{animation:none}}
+.card.dark{background:var(--ink);color:#fff}
+.tag{font-size:13px;font-weight:700;color:var(--new)}
+.dark .tag{color:var(--hi)}
+h1{font-size:40px;line-height:1.2;font-weight:900;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.3;font-weight:900;letter-spacing:-.01em}
+p,li{font-size:15px}
+.mut{color:var(--mut);font-size:13px}
+.dark .mut{color:#A9B3CC}
+.foot{margin-top:auto;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;padding-top:10px}
+.big{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.hl{background:var(--hi);color:var(--ink);padding:0 6px;border-radius:4px}
+.box{background:#F3F5FA;border-radius:14px;padding:14px 16px}
+.box b{display:block;font-size:15px;margin-bottom:2px}
+.box p{font-size:14px;color:#3A4560}
+.kw{display:grid;gap:10px}
+.kw .box{display:grid;grid-template-columns:34px 1fr;gap:2px 12px}
+.kw .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.stat{display:flex;gap:8px;align-items:stretch}
+.stat>div{flex:1;background:#F3F5FA;border-radius:14px;padding:14px 10px;text-align:center}
+.stat strong{display:block;font-size:34px;font-weight:900;line-height:1.1}
+.stat span{font-size:12px;color:var(--mut)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:8px;border-radius:4px;margin-right:5px}
+.gt{font-size:14px;font-weight:700;margin-top:6px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.r{display:grid;grid-template-columns:78px 1fr 40px 52px;gap:8px;align-items:center;font-size:13px}
+.r .n{font-weight:500}
+.bb{display:flex;flex-direction:column;gap:3px}
+.bb i{display:block;height:7px;border-radius:4px}
+.bb .o{background:var(--old)}.bb .c{background:var(--new)}
+.v{font-weight:700;text-align:right}
+.d{font-size:11px;font-weight:700;text-align:right}
+.u{color:var(--up)}.dn{color:var(--dn)}
+.tl{list-style:none;padding:0;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:96px 1fr;gap:10px;background:#F3F5FA;border-radius:12px;padding:10px 14px;font-size:14px}
+.tl li b{color:var(--new);font-size:13px}
+.tl li.hot{background:var(--ink);color:#fff}.tl li.hot b{color:var(--hi)}
+.ck{list-style:none;padding:0;display:grid;gap:10px}
+.ck li{padding-left:26px;position:relative}
+.ck li:before{content:'✓';position:absolute;left:0;color:var(--new);font-weight:900}
+@media(max-width:420px){h1{font-size:34px}.card{padding:28px 20px 22px}.r{grid-template-columns:64px 1fr 36px 48px}}
+@media(max-width:480px){
+body{min-height:100dvh;padding:12px 10px;gap:12px}
+.card{min-height:0;max-height:calc(100dvh - 100px);overflow-y:auto;padding:20px 16px 14px;gap:10px;border-radius:18px}
+h2{font-size:21px}.tag{font-size:12px}
+p,li{font-size:14px}.box{padding:10px 12px}.box b{font-size:14px}.box p{font-size:13px;line-height:1.5}
+.stat{gap:6px}.stat>div{padding:9px 4px}.stat strong{font-size:23px}.stat span{font-size:11px;line-height:1.35;display:block}
+#g-hafs{gap:5px!important}.r{font-size:12px;gap:6px}
+.foot{padding-top:4px;font-size:11px}
+.nav button{width:46px;height:46px}
+}
+</style>
+</head>
+<body>
+
+<section class="card dark" style="justify-content:space-between">
+  <div class="tag">JFP 입시 브리핑 · 2026.12.10 (목) 22시 기준</div>
+  <div>
+    <h1>2027학년도<br><br>자사·특목고<br><br>
+	<span class="hl">경쟁률</span> 브리핑</h1>
+    <p class="mut" style="margin-top:18px">김천고를 제외한 메인 학교 경쟁률 집계가 마무리되었습니다.<br>지원 시장에 대한 정보를 함께 보시죠</p>
+  </div>
+  <div class="mut">※ 최종 합류 인원과 서류탈락생에 따라 지트 지원 인원은 변동될 수 있습니다.</div>
+</section>
+
+<section class="card">
+  <div class="tag">시장을 읽는 눈</div>
+  <h2>올해 고입 시장을 움직인4가지 요소</h2> <br>
+  <div class="kw">
+    <div class="box"><span class="n">1</span><b>하향지원</b><p>HAFS 인문 대신 동탄국제고, 수원·성남외고 대신 안양·과천외고. 실적 동경보다 경쟁에서 밀릴 두려움이 더 큰 시장입니다.</p></div>
+    <div class="box"><span class="n">2</span><b>눈치지원</b><p>북일고·외국어고처럼 서류탈락 위험이 있는 학교는 ‘서류에서 떨어지지 않을 만큼만’ 접수하는 흐름이 이어졌습니다.</p></div>
+    <div class="box"><span class="n">3</span><b>경쟁기피</b><p>고교학점제 보도 이후 ‘빡센 학교는 싫다’는 마음이 우세해져 후기고 지원 시장 전체가 줄었습니다.</p></div>
+    <div class="box"><span class="n">4</span><b>과고영향</b><p>과학고 지원자·탈락생이 2.5배로 늘며, 탈락생의 자사고 재도전이 줄어든 시장을 일부 채웠습니다.</p></div>
+  </div>
+  <div class="foot"><span>JFP 2027 경쟁률 브리핑</span><span>2 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">과학고 → 자사고</div>
+  <h2>과학고 탈락생은 자사고로 이어집니다</h2> <br> 2027학년도 기준 영과고센터 과학고 지원인원과 재도전 인원
+  <div class="stat">
+    <div><strong>45</strong><span>영과고센터의<br>과학고 지원인원</span></div>
+    <div><strong>30</strong><span>탈락생</span></div>
+    <div><strong>21</strong><span>성적 이슈 9명<br>제외</span></div>
+    <div style="background:var(--ink);color:#fff"><strong class="u" style="color:var(--hi)">10</strong><span style="color:#A9B3CC">자사고<br>재도전</span></div>
+  </div><br>
+  
+  <div class="box"><b>경기도 상위권의 흐름</b><p>경기도 상위권 160명은 분당중앙과학고·부천과학고에 먼저 흡수되게되고, 3년 뒤에는 이공계 상위권 400명이 과학고로 향합니다.</p></div>
+  <p>그래서 <br> <span class="hl">과학고 시장 장악력을 높이고, 탈락생을 자사고로 진학시키는 커리큘럼</span><br>이 시장 흐름에 요구되는 상황입니다.</p>
+  <div class="foot"><span>사회통합전형은 제외하고 인원수를 세고 있습니다.</span><span>3 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">지트 지원 현황</div>
+  <h2>지트 합계 167명 → 153명<br>HAFS는 72명 → 59명</h2>
+  <div class="lg"><span><i style="background:var(--old)"></i>2026</span><span><i style="background:var(--new)"></i>2027</span><span>(명)</span></div>
+  <div id="g-cnt" style="display:grid;gap:7px"></div>
+  <div class="box"><b>캠퍼스별 합계 (2026 → 2027)</b><p>수지 80 → 70 <br> 죽전 26 → 32 <br> 광교 22 → 13 <br> 외부 39 → 38</p></div>
+  <div class="foot"><span>12/10 22시 통계 기준</span><span>4 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">외대부고</div>
+  <h2>지원자 감소<br>시장 장악력 유지</h2>
+  <div class="lg"><span><i style="background:var(--old)"></i>2026</span><span><i style="background:var(--new)"></i>2027</span></div>
+  <div id="g-hafs" style="display:grid;gap:9px"></div>
+  <div class="stat">
+    <div><strong>-18.5%</strong><span>지트 지원자 감소율<br>72 → 59명</span></div>
+    <div><strong>-17.3%</strong><span>지역 경쟁률 감소율<br>2.2 → 1.82</span></div>
+    <div style="background:var(--ink);color:#fff"><strong style="color:var(--hi)">32명</strong><span style="color:#A9B3CC">내부 합격<br>기댓값</span></div> 
+  </div>
+  <div class="box"><b>예상보다 저조한 전국단위 경쟁률</b><p>과고 탈락생이 외대부고로 몰릴 것 같았는데, 외대부고 지원까지 이어지는 경우는 분당 일부로 한정되는 것으로 보여지고 있습니다.</p></div>
+  <div class="foot"><span>올해는 사회통합전형이 참 없는 한 해입니다.</span><span>5 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">외대부고 지역전형</div>
+  <h2>서류컷 2배수 미달,<br>7년 만입니다</h2>
+  <div class="stat">
+    <div><strong>1.67</strong><span>2019학년도</span></div>
+    <div><strong>1.96</strong><span>2020학년도</span></div>
+    <div style="background:var(--ink);color:#fff"><strong style="color:var(--hi)">1.82</strong><span style="color:#A9B3CC">2027학년도</span></div>
+  </div>
+  <div class="box"><b>일단 지트에선 서류에 B있는 학생은 없습니다만,</b><p>외대부고가 내년 설명회에서 “서류에 B가 있어도 서류 합격이 가능합니다”라고 말할 수 있습니다.</p></div>
+  <div class="box" style="background:var(--ink);color:#fff"><b style="color:var(--hi)">상담 기조는 그대로</b><p style="color:#fff">학부모님께는 <u>‘올A 기준이 당연하다’</u>는 기준을 제시해 주세요.</p></div>
+  <div class="foot"><span>JFP 2027 경쟁률 브리핑</span><span>6 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">북일 · 상산 · 김천 · 동산</div>
+  <h2>전국단위 사립 경쟁률</h2>
+  <div class="lg"><span><i style="background:var(--old)"></i>2026</span><span><i style="background:var(--new)"></i>2027</span><span>(김천은 집계 미완)</span></div>
+  <div id="g-pri" style="display:grid;gap:7px"></div>
+  <div class="box"><b>북일 · 서류탈락은 7명 수준</b><p>전국 2.01로 서류컷 1.5배수를 넘지만, 지역·사통 미달 인원을 흡수하면 실제 탈락은 약 7명입니다. 지트 지원 23명 중 7명은 서류 만점이 아닙니다.</p></div>
+  <div class="box"><b>상산 · 지트 지원자 11명 전원 남학생</b><p>6명이 과학고 탈락 후 지원했고, 서류 만점자는 1명뿐입니다. 대부분 2학년 국어·역사에 B가 하나씩 있습니다.</p></div>
+  <div class="box"><b>동산 · 다시 미달</b><p>작년 0.92 → 올해 0.76. 서울대 실적이 2023년 15명 이후 9·9·8명에 그친 점도 한 이유로 봅니다.</p></div>
+  <div class="foot"><span>JFP 2027 경쟁률 브리핑</span><span>7 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">외국어고 ①</div>
+  <h2>경기 · 수원 · 성남외고</h2>
+  <div class="lg"><span><i style="background:var(--old)"></i>2026</span><span><i style="background:var(--new)"></i>2027</span></div>
+  <div id="g-fl1" style="display:grid;gap:6px"></div>
+  <p class="mut">작년 경쟁률이 높았던 수원외고·성남외고는 타 외고들로 분산되었습니다.</p>
+  <div class="foot"><span>지트 지원자 경기외고 8명 수원외고 6명, 성남외고 11명 </span><span>8 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">외국어고 ② · 국제고 · 기타</div>
+  <h2>과천 · 김포 · 동탄 · 청심 · 민사</h2>
+  <div class="lg"><span><i style="background:var(--old)"></i>2026</span><span><i style="background:var(--new)"></i>2027</span></div>
+  <div id="g-fl2" style="display:grid;gap:6px"></div>
+  <div class="foot"><span>지트 지원자 동국고 17명, 과천2명, 민사고 0명, 청심국제고 2명</span><span>9 / 11</span></div>
+</section>
+
+<section class="card">
+  <div class="tag">현장에서 본 변화</div>
+  <h2>문과생은 ‘외고면 된다’는 분위기,<br>비평준화 일반고</h2>
+  <div class="box"><b>경쟁률에 맞춰 학교도 학과도 원서 쓰기 직전까지</b><p>타깃 학교를 정해 소신지원하기보다 경쟁률 낮은 곳을 찾아다닙니다. 예년엔 투 트랙이나 학과 변경 정도였지만, 올해는 학교와 학과를 모두 바꾸는 사례가 빈번하게 나타났습니다.</p></div>
+  <div class="box"><b>동탄국제고 지역 2.65</b><p>비평준화 지역의 ‘뒤가 없는’ 접수. "승부수의 소신지원" "겁쟁이는 끼지마라" “여기서 떨어지면 이사를 가거나 다른 학교에서 전교 1등을 하겠다”는 전략으로 해석하고 있습니다.</p></div>
+  <div class="box"><b>비평준화 일반고</b><p>화성고는 전화받음(내신 밀어내기)이 관측될 만큼 학생을 확보했고, 가온고는 미달을 면했습니다. 세마고는 2년 연속 미달, 안법고는 기숙사 인원도 미달이라는 소식입니다.</p></div>
+  <div class="foot"><span>특사모 카페 관측 기준</span><span>10 / 11</span></div>
+</section>
+
+<section class="card dark">
+  <div class="tag">파이널 일정</div>
+  <h2>학교별 파이널 일정 (예정)</h2>
+  <ul class="tl">
+    <li><b>12/16 (수)</b><span style="color: black;">12:00~14:40 상산고<br>16:00~17:20 김천고 <em class="mut">(JFP 자체해결)</em></span></li>
+    <li class="hot"><b>12/17 (목)</b><span>12:00~13:30 HAFS 1차<br>14:00~15:00 경기외고<br>16:00~17:00 안양·과천외고 <em>(JFP 자체해결)</em></span></li>
+    <li><b>12/18 (금)</b><span style="color: black;">12:00~13:00 성남외고<br>13:30~15:00 HAFS 2차<br>17:00~18:00 김포·청심·동산 <em>(JFP 자체해결)</em></span></li>
+    <li class="hot"><b>12/19 (토)</b><span>12:00~15:00 HAFS 3차<br>15:00~16:00 또는 16:00~17:00 수원외고 <em>(JFP 자체해결)</em></span></li>
+    <li><b>12/23 (수)</b><span style="color: black;">동탄국제고 <em class="mut">(JFP 자체해결)</em></span></li>
+    <li><b>12/28 (월)</b><span style="color: black;">북일고 <em class="mut">(JFP 자체해결)</em></span></li>
+  </ul>
+  <p class="mut">외대부고 면접 일정이 확정되면 빠르게 공지드리겠습니다.</p>
+</section>
+
+<section class="card">
+  <div class="tag">상담 체크포인트</div>
+  <h2>2027입시</h2>
+  <ul class="ck">
+    <li><b>외대부고</b> — 지역 1.82로 마무리. 지역내 외대부고생은 지트를 통합니다. </li>
+    <li><b>서류 기준</b> — 서류컷 미달이어도 상담 기조는 ‘올A 기준’ 그대로.</li>
+    <li><b>북일</b> — 경쟁률 2배수 초과지만 실제 서류탈락은 약 7명.</li>
+	<li><b>상산</b> — 과학고 탈락생이 늘어날 수록 추천해볼법 합니다.</li>
+    <li><b>외국고</b> — AP반이라도 다시보자</li>
+    <li><b>과학고</b> — 현 초6부터 과학고가 5개가 될 예정입니다.</li>
+	<br>
+	<li><b>상담의 끝은</b> — 어머님 생각하시는 고등학교 있으신가요?</li>
+  </ul>
+  <div class="foot"><span>JFP 2027 경쟁률 브리핑</span><span>11 / 11</span></div>
+</section>
+
+<div class="nav"><button id="pv" aria-label="이전 카드">‹</button><div style="display:grid;gap:8px;justify-items:center"><div class="dots" id="dots"></div><span class="cnt" id="cnt"></span></div><button id="nx" aria-label="다음 카드">›</button></div>
+<script>
+const cs=[...document.querySelectorAll('.card')];let cur=0;
+const dots=document.getElementById('dots');
+cs.forEach((c,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d);
+  const f=c.querySelector('.foot span:last-child');if(f&&/\d+ \/ \d+/.test(f.textContent))f.textContent=(i+1)+' / '+cs.length;});
+function go(i){i=Math.max(0,Math.min(cs.length-1,i));const back=i<cur;
+  cs.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('back',back&&k===i)});
+  [...dots.children].forEach((d,k)=>d.classList.toggle('a',k===i));
+  document.getElementById('cnt').textContent=(i+1)+' / '+cs.length;
+  document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===cs.length-1;cur=i}
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('nx').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(0);
+</script>
+<script>
+const M=3;
+const bars=(rows,max=M)=>rows.map(r=>{
+  if(r.length===1)return `<div class="gt">${r[0]}</div>`;
+  const [n,a,b]=r,df=(b-a),up=df>0;
+  return `<div class="r"><span class="n">${n}</span><div class="bb"><i class="o" style="width:${a/max*100}%"></i><i class="c" style="width:${b/max*100}%"></i></div><span class="v">${b}</span><span class="d ${up?'u':'dn'}">${up?'▲':'▼'}${Math.abs(df).toFixed(2)}</span></div>`}).join('');
+const put=(id,html)=>document.getElementById(id).innerHTML=html;
+put('g-hafs',bars([['일반 전국',2.63,2.39],['일반 지역',2.23,1.82],['사통 전국',1.47,1.73],['사통 지역',1.57,0.95],['특례',2.0,2.71]]));
+put('g-pri',bars([['북일 전국',1.55,2.01],['북일 광역',0.62,0.5],['상산 남(전국)',1.91,1.648],['상산 여(전국)',2.44,1.952],['김천 전국',2.18,1.29],['김천 광역',0.82,0.55],['동산 일반',0.92,0.76],['동산 지역',0.64,0.67]]));
+put('g-fl1',bars([['경기외고'],['영어',1.36,1.88],['중국어',1.43,1.63],['일본어',1.65,1.63],['수원외고'],['영어',1.85,1.67],['러시아어',2.1,1.65],['일본어',2.25,1.85],['프랑스어',2.1,2.05],['중국어',2.08,1.43],['성남외고'],['일본어',1.8,1.65],['중국어',1.88,1.28],['독일어',1.88,1.5],['영어',1.7,1.4]]));
+put('g-fl2',bars([['과천외고'],['영어',1.35,1.49],['일본어',1.67,1.46],['중국어',1.59,1.36],['프랑스어',1.3,1.25],['독일어',1.55,1.45],['김포외고'],['영어',1.24,1.38],['중국어',1.44,1.57],['일본어',1.37,1.57],['동탄국제고'],['일반',2.2,2.43],['지역',1.82,2.65],['청심 · 민사'],['청심',1.59,1.52],['민사',2.23,1.46]]));
+const cnt=[['HAFS',72,59],['상산',15,11],['북일',20,23],['김천',7,6],['성남',17,11],['수원',7,6],['경기',10,8],['동탄',10,17],['기타',9,12]];
+put('g-cnt',cnt.map(([n,a,b])=>`<div class="r" style="grid-template-columns:56px 1fr 30px 40px"><span class="n">${n}</span><div class="bb"><i class="o" style="width:${a/72*100}%"></i><i class="c" style="width:${b/72*100}%"></i></div><span class="v">${b}</span><span class="d ${b>a?'u':'dn'}">${b>a?'▲':'▼'}${Math.abs(b-a)}</span></div>`).join(''));
+</script>
+</body>
+</html>
